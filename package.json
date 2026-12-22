@@ -1,5 +1,5 @@
 {
-  "name": "blockforge",
+  "name": "modelkit",
   "version": "2.0.0",
   "description": "Picture to stud-style 3D model. A local block modeling editor with an AI build pipeline, 3D scan references, MCP tools and Roblox export.",
   "type": "module",
@@ -8,9 +8,9 @@
   "author": "zielonyxiom",
   "repository": {
     "type": "git",
-    "url": "https://github.com/zielonyxiom/blockforge.git"
+    "url": "https://github.com/zielonyxiom/modelkit.git"
   },
-  "homepage": "https://github.com/zielonyxiom/blockforge#readme",
+  "homepage": "https://github.com/zielonyxiom/modelkit#readme",
   "keywords": [
     "3d-modeling",
     "roblox",

@@ -1,4 +1,4 @@
-// BlockForge local server: static editor, model command API, SSE live updates,
+// ModelKit local server: static editor, model command API, SSE live updates,
 // browser-side rendering bridge, project storage and the AI pipeline.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -889,7 +889,7 @@ openProject(existing[0]?.slug || 'untitled', { create: true });
 
 const PORT = Number(config.PORT) || 5177;
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`\n  BlockForge running →  http://localhost:${PORT}\n`);
+  console.log(`\n  ModelKit running →  http://localhost:${PORT}\n`);
   console.log(`  Images: ${imageModelName()}`);
   console.log(`  Brain:  ${llmName()}${llmReady() ? '' : '  (no key yet — add it under Settings)'}\n`);
 });

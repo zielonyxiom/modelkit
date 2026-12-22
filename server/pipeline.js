@@ -304,7 +304,7 @@ export async function runPipeline(ctx, opts) {
 
   if (s.references) await generateReferences(ctx, subject, signal);
   if (!llmReady() && (s.parts || s.build)) {
-    ctx.log('info', 'No AI brain key: skipping plan / part shots / build. Add a free Gemini key in Settings (AI brain), or open Claude Code and say: "Use blockforge to build the current project from its references, following get_build_guide."');
+    ctx.log('info', 'No AI brain key: skipping plan / part shots / build. Add a free Gemini key in Settings (AI brain), or open Claude Code and say: "Use modelkit to build the current project from its references, following get_build_guide."');
     s.parts = false; s.build = false;
   }
   // The plan gives the target size (used to scale the scan) and the part list.

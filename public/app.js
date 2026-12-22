@@ -1,4 +1,4 @@
-// BlockForge editor. The server owns the model; every edit is a command POSTed to
+// ModelKit editor. The server owns the model; every edit is a command POSTed to
 // /api/command and the new model comes back over SSE (/api/events).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -910,7 +910,7 @@ async function pictureColors({ pictureUrl, cam }) {
 }
 
 // Debug handle (used when diagnosing renders from the console / tests).
-window.__blockforge = { matchPhoto, pictureCompare, autoOrient, meshRef };
+window.__modelkit = { matchPhoto, pictureCompare, autoOrient, meshRef };
 
 // Front renders of the scan at 4 yaw angles (to pick its orientation).
 function yawSheet() {

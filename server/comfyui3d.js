@@ -40,11 +40,11 @@ export async function comfyMesh(views, { signal, log } = {}) {
     sampler: { class_type: 'KSampler', inputs: { model: ['sampling', 0], seed: 12345, steps: turbo ? 20 : 30, cfg: turbo ? 4 : 5, sampler_name: 'euler', scheduler: 'normal', denoise: 1, latent_image: ['latent', 0] } },
     decode: { class_type: 'VAEDecodeHunyuan3D', inputs: { samples: ['sampler', 0], vae: ['ckpt', 2], num_chunks: 8000, octree_resolution: 256 } },
     mesh: { class_type: 'VoxelToMesh', inputs: { voxel: ['decode', 0], algorithm: 'surface net', threshold: 0.6 } },
-    save: { class_type: 'SaveGLB', inputs: { mesh: ['mesh', 0], filename_prefix: 'blockforge/scan' } },
+    save: { class_type: 'SaveGLB', inputs: { mesh: ['mesh', 0], filename_prefix: 'modelkit/scan' } },
   };
   const order = multi ? ['front', 'left', 'back', 'right'].filter((v) => views[v]) : ['front'];
   for (const v of order) {
-    prompt[`img_${v}`] = { class_type: 'LoadImage', inputs: { image: await upload(views[v], `blockforge_${v}_${Date.now()}.png`) } };
+    prompt[`img_${v}`] = { class_type: 'LoadImage', inputs: { image: await upload(views[v], `modelkit_${v}_${Date.now()}.png`) } };
     prompt[`enc_${v}`] = { class_type: 'CLIPVisionEncode', inputs: { clip_vision: ['ckpt', 1], image: [`img_${v}`, 0], crop: multi ? 'none' : 'center' } };
   }
   if (multi) {
@@ -55,7 +55,7 @@ export async function comfyMesh(views, { signal, log } = {}) {
     prompt.cond = { class_type: 'Hunyuan3Dv2Conditioning', inputs: { clip_vision_output: ['enc_front', 0] } };
     Object.assign(prompt.sampler.inputs, { positive: ['cond', 0], negative: ['cond', 1] });
   }
-  const { prompt_id: id } = await (await api('/prompt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, client_id: 'blockforge' }) })).json();
+  const { prompt_id: id } = await (await api('/prompt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, client_id: 'modelkit' }) })).json();
   const t0 = Date.now();
   for (;;) {
     if (signal?.aborted) { await api('/interrupt', { method: 'POST' }).catch(() => {}); throw new Error('Stopped'); }

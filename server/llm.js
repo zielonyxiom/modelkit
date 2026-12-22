@@ -133,7 +133,7 @@ async function openaiCompatible({ system, messages, tools, tool_choice, max_toke
     if (tool_choice?.type === 'tool') body.tool_choice = { type: 'function', function: { name: tool_choice.name } };
   }
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${info.key}` };
-  if (info.id === 'openrouter') { headers['HTTP-Referer'] = 'http://localhost'; headers['X-Title'] = 'BlockForge'; }
+  if (info.id === 'openrouter') { headers['HTTP-Referer'] = 'http://localhost'; headers['X-Title'] = 'ModelKit'; }
 
   let json;
   const overloads = new Map(); // model → consecutive 5xx count

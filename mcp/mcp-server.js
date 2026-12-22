@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// BlockForge MCP server (stdio). Lets any MCP client drive the
-// running BlockForge app: edit the model, render views, read + generate references.
+// ModelKit MCP server (stdio). Lets any MCP client drive the
+// running ModelKit app: edit the model, render views, read + generate references.
 // The app must be running (npm start) and the editor open in a browser for renders.
 import { loadConfig } from '../server/config.js';
 import { MODEL_TOOLS, RENDER_TOOL, SCAN_TOOLS } from '../server/model.js';
@@ -9,7 +9,7 @@ import { ROBLOX_RULES, PRESETS, presetOf } from '../server/roblox.js';
 import { MESH_BACKENDS } from '../server/mesh3d.js';
 
 const cfg = loadConfig();
-const BASE = process.env.BLOCKFORGE_URL || `http://127.0.0.1:${cfg.PORT}`;
+const BASE = process.env.MODELKIT_URL || process.env.BLOCKFORGE_URL || `http://127.0.0.1:${cfg.PORT}`;
 
 const EXTRA_TOOLS = [
   {
@@ -73,7 +73,7 @@ async function http(path, body) {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
     });
   } catch {
-    throw new Error(`BlockForge app is not running at ${BASE}. Start it with "npm start" in the app folder.`);
+    throw new Error(`ModelKit app is not running at ${BASE}. Start it with "npm start" in the app folder.`);
   }
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
@@ -155,8 +155,8 @@ async function handle(msg) {
         return reply(id, {
           protocolVersion: params?.protocolVersion || '2025-06-18',
           capabilities: { tools: {} },
-          serverInfo: { name: 'blockforge', version: '0.1.0' },
-          instructions: 'BlockForge is a blocky (Roblox-style) 3D modeler. Typical flow: new_project → generate_references (or use existing) → view_reference "all" → generate_mesh (3D scan via Hugging Face) → get_build_guide → mesh_slices (trees: tree_skeleton) → add_parts / mirror_part → render_comparison + render_views → fix → repeat → roblox_snap (classic studs) → export_roblox. Everything follows Roblox rules (studs, BrickColors, Roblox materials).',
+          serverInfo: { name: 'modelkit', version: '0.1.0' },
+          instructions: 'ModelKit is a blocky (Roblox-style) 3D modeler. Typical flow: new_project → generate_references (or use existing) → view_reference "all" → generate_mesh (3D scan via Hugging Face) → get_build_guide → mesh_slices (trees: tree_skeleton) → add_parts / mirror_part → render_comparison + render_views → fix → repeat → roblox_snap (classic studs) → export_roblox. Everything follows Roblox rules (studs, BrickColors, Roblox materials).',
         });
       case 'ping': return reply(id, {});
       case 'tools/list':

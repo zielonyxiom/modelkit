@@ -1,4 +1,4 @@
-// House-style tree templates: the game's own hand-made trees, converted to BlockForge
+// House-style tree templates: the game's own hand-made trees, converted to ModelKit
 // models in training/studio-trees/ (index.json + one <name>.json per tree, editor
 // coordinates, bottom-center at the origin, front = +Z).
 import fs from 'node:fs';

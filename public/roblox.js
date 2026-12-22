@@ -124,8 +124,8 @@ export function exportLuau(model, buildModelObject, { name, target = [0, 0, 0] }
     const decals = house && p.gradientDecals !== false ? 1 : 0;
     rows.push(`{${JSON.stringify(cls)},${JSON.stringify(p.name)},{${[pos.x, pos.y, pos.z, e[0], e[4], e[8], e[1], e[5], e[9], e[2], e[6], e[10]].map(f).join(',')}},{${size.map(f).join(',')}},${parseInt(p.color.slice(1), 16)},${JSON.stringify(material)},${JSON.stringify(variant)},${shape},${ball},${decals},${p.material === 'glass' ? 0.5 : 0}}`);
   }
-  const title = name || model.name || 'BlockForgeModel';
-  return `-- ${title}: built by BlockForge (${rows.length} parts)
+  const title = name || model.name || 'ModelKitModel';
+  return `-- ${title}: built by ModelKit (${rows.length} parts)
 local NAME, TARGET = ${JSON.stringify(title)}, Vector3.new(${target.map(f).join(', ')})
 local D = {
 ${rows.join(',\n')}
@@ -182,7 +182,7 @@ export function exportRbxmx(model, buildModelObject) {
   const body = walk(null).join('');
   const xml = `<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">` +
     `<External>null</External><External>nil</External>` +
-    `<Item class="Model" referent="${ref()}"><Properties><string name="Name">${esc(model.name || 'BlockForgeModel')}</string></Properties>${body}</Item>` +
+    `<Item class="Model" referent="${ref()}"><Properties><string name="Name">${esc(model.name || 'ModelKitModel')}</string></Properties>${body}</Item>` +
     `</roblox>`;
   return { xml, parts: count };
 }

@@ -1,4 +1,4 @@
-// Structural analysis of a tree model (BlockForge format): splits it into roots, collar,
+// Structural analysis of a tree model (ModelKit format): splits it into roots, collar,
 // trunk, branches, canopy blobs and details, and measures each part of the recipe.
 // Used by scripts/analyze-trees.mjs (house statistics over the game's trees) and by the
 // style_check tool (a build vs those statistics).
@@ -24,7 +24,7 @@ const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const colorDist = (a, b) => { const p = hexRgb(a), q = hexRgb(b); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
 
 // World-space description of every visible cube (group rotations are ignored: the imported
-// trees and BlockForge builds keep them at 0).
+// trees and ModelKit builds keep them at 0).
 export function parts(model) {
   return model.parts.filter((p) => p.type !== 'group' && p.visible !== false).map((p) => {
     const R = rotMatrix(p.rotation || [0, 0, 0]);
