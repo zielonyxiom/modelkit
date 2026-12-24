@@ -2,6 +2,12 @@
   <img src="docs/banner.svg" width="100%" alt="ModelKit. Build stud-style 3D models in your browser, then export them to Roblox Studio. Four example models: Kraken, Owl Perch, Honeycomb and Shipwreck." />
 </p>
 
+<p align="center">
+  <a href="https://github.com/zielonyxiom/modelkit/releases"><img src="https://img.shields.io/github/v/release/zielonyxiom/modelkit?style=flat-square&label=version&labelColor=f5f5f5&color=1a7f37" alt="Newest version" /></a>
+  <a href="https://github.com/zielonyxiom/modelkit/commits/main"><img src="https://img.shields.io/github/last-commit/zielonyxiom/modelkit?style=flat-square&label=updated&labelColor=f5f5f5&color=1a7f37" alt="Last update" /></a>
+  <a href="https://github.com/zielonyxiom/modelkit/stargazers"><img src="https://img.shields.io/github/stars/zielonyxiom/modelkit?style=flat-square&label=stars&labelColor=f5f5f5&color=1a7f37" alt="Stars" /></a>
+</p>
+
 ModelKit is a 3D modeling tool for block-built, stud-style models. It runs on your own computer and opens in the browser. Start from a picture or a blank scene, build the model from parts, check it against the picture from every side, and export it.
 
 ## Install
